@@ -7,6 +7,8 @@
   <style>
     :root {
       --bg: #0b0706;
+      --night: #130b14;
+      --plum: #2a0f1d;
       --panel: rgba(24, 15, 10, .86);
       --panel-2: rgba(38, 24, 16, .88);
       --gold: #e7b45a;
@@ -34,12 +36,13 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 15%, rgba(212, 123, 34, .45) 0%, transparent 42%),
-        radial-gradient(circle at 85% 22%, rgba(255, 215, 147, .32) 0%, transparent 38%),
-        radial-gradient(circle at 50% 105%, rgba(138, 59, 18, .6) 0%, transparent 48%),
+        radial-gradient(circle at 12% 18%, rgba(255, 138, 61, .42) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(255, 215, 147, .3) 0%, transparent 36%),
+        radial-gradient(circle at 50% 108%, rgba(138, 59, 18, .62) 0%, transparent 48%),
+        radial-gradient(circle at 78% 82%, rgba(122, 30, 80, .42) 0%, transparent 42%),
         linear-gradient(135deg, #120b08, #1d120c, #0b0706, #24150c);
-      background-size: 220% 220%, 200% 200%, 200% 200%, 300% 300%;
-      animation: bg-shift 16s ease-in-out infinite;
+      background-size: 220% 220%, 200% 200%, 200% 200%, 220% 220%, 300% 300%;
+      animation: bg-shift 14s ease-in-out infinite;
     }
 
     body::before,
@@ -68,9 +71,9 @@
     }
 
     @keyframes bg-shift {
-      0%   { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
-      50%  { background-position: 100% 50%, 100% 30%, 60% 100%, 100% 50%; }
-      100% { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
+      0%   { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
+      50%  { background-position: 100% 50%, 100% 30%, 60% 100%, 20% 20%, 100% 50%; }
+      100% { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
     }
     @keyframes float-a {
       0%, 100% { transform: translate(-40px, -30px) scale(1); }
@@ -80,6 +83,58 @@
       0%, 100% { transform: translate(30px, 20px) scale(1); }
       50%      { transform: translate(-110px, -90px) scale(1.25); }
     }
+
+    .bg-fx {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-fx span {
+      position: absolute;
+      bottom: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 215, 147, .9), rgba(196, 106, 27, .18) 60%, transparent 72%);
+      border: 1px solid rgba(255, 215, 147, .28);
+      box-shadow: 0 0 20px rgba(231, 180, 90, .4);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0%   { transform: translate3d(0, 0, 0) scale(.65); opacity: 0; }
+      12%  { opacity: .9; }
+      85%  { opacity: .55; }
+      100% { transform: translate3d(var(--drift, 40px), -118vh, 0) scale(1.2); opacity: 0; }
+    }
+
+    .bg-rings {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-rings span {
+      position: absolute;
+      width: 72vmin;
+      height: 72vmin;
+      border-radius: 50%;
+      border: 1px solid rgba(231, 180, 90, .12);
+      border-top-color: rgba(255, 215, 147, .55);
+      border-right-color: rgba(160, 40, 100, .4);
+      box-shadow: inset 0 0 90px rgba(196, 106, 27, .12);
+      animation: spin 24s linear infinite;
+    }
+    .bg-rings span:nth-child(1) { top: -22vmin; right: -18vmin; }
+    .bg-rings span:nth-child(2) {
+      bottom: -26vmin;
+      left: -20vmin;
+      animation-direction: reverse;
+      animation-duration: 32s;
+      border-top-color: rgba(160, 40, 100, .5);
+      border-right-color: rgba(255, 215, 147, .45);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .chat {
       width: min(740px, 100%);
@@ -208,7 +263,7 @@
       display: flex;
       gap: 8px;
       max-width: 86%;
-      animation: msg-in .38s cubic-bezier(.2, .9, .3, 1.2) both;
+      animation: msg-in .52s cubic-bezier(.18, .9, .25, 1.25) both;
     }
     .row.me {
       align-self: flex-end;
@@ -216,12 +271,14 @@
       animation-name: msg-in-me;
     }
     @keyframes msg-in {
-      from { opacity: 0; transform: translateX(-18px) translateY(8px) scale(.95); }
-      to   { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+      0%   { opacity: 0; transform: translateX(-28px) translateY(14px) scale(.86) rotate(-1.5deg); }
+      60%  { opacity: 1; transform: translateX(5px) translateY(0) scale(1.03) rotate(.4deg); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1) rotate(0); }
     }
     @keyframes msg-in-me {
-      from { opacity: 0; transform: translateX(18px) translateY(8px) scale(.95); }
-      to   { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+      0%   { opacity: 0; transform: translateX(28px) translateY(14px) scale(.86) rotate(1.5deg); }
+      60%  { opacity: 1; transform: translateX(-5px) translateY(0) scale(1.03) rotate(-.4deg); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1) rotate(0); }
     }
 
     .mini {
@@ -259,6 +316,17 @@
       border-color: rgba(255, 215, 147, .28);
       border-radius: 17px 17px 5px 17px;
       background: var(--bubble-me);
+      animation: sent-glow 1s ease-out;
+    }
+    .row.bot .bubble { animation: bot-glow .9s ease-out; }
+
+    @keyframes sent-glow {
+      0%   { box-shadow: 0 0 0 0 rgba(255, 215, 147, .5), 0 8px 20px rgba(0, 0, 0, .28); }
+      100% { box-shadow: 0 0 0 20px rgba(255, 215, 147, 0), 0 8px 20px rgba(0, 0, 0, .28); }
+    }
+    @keyframes bot-glow {
+      0%   { box-shadow: 0 0 0 0 rgba(231, 180, 90, .38), 0 8px 20px rgba(0, 0, 0, .28); }
+      100% { box-shadow: 0 0 0 16px rgba(231, 180, 90, 0), 0 8px 20px rgba(0, 0, 0, .28); }
     }
     .time {
       display: block;
@@ -348,6 +416,20 @@
     }
     button.send:hover { filter: brightness(1.08); transform: translateY(-1px); }
     button.send:active { transform: translateY(0); }
+    button.send.sent { animation: send-pop .5s cubic-bezier(.2, .9, .3, 1.4); }
+    form.sent { animation: form-flash .7s ease-out; }
+
+    @keyframes send-pop {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(.88); }
+      70%  { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    @keyframes form-flash {
+      0%   { box-shadow: inset 0 0 0 0 rgba(255, 215, 147, .25); }
+      35%  { box-shadow: inset 0 0 55px 0 rgba(255, 215, 147, .12); }
+      100% { box-shadow: inset 0 0 0 0 rgba(255, 215, 147, 0); }
+    }
 
     .hint {
       padding: 8px;
@@ -447,6 +529,9 @@
   </style>
 </head>
 <body>
+  <div class="bg-fx" id="bg-fx" aria-hidden="true"></div>
+  <div class="bg-rings" aria-hidden="true"><span></span><span></span></div>
+
   <div class="chat">
     <header>
       <div class="avatar">T</div>
@@ -593,6 +678,19 @@
     });
 
     const history = [];
+
+    const bgFx = document.getElementById('bg-fx');
+    for (let i = 0; i < 26; i++) {
+      const dot = document.createElement('span');
+      const size = 5 + Math.random() * 20;
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+      dot.style.animationDuration = (7 + Math.random() * 10) + 's';
+      dot.style.animationDelay = (-Math.random() * 17) + 's';
+      bgFx.appendChild(dot);
+    }
 
     function timeNow() {
       return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -747,6 +845,17 @@
       e.preventDefault();
       const text = input.value.trim();
       if (!text) return;
+
+      const sendBtn = form.querySelector('.send');
+      sendBtn.classList.remove('sent');
+      form.classList.remove('sent');
+      void sendBtn.offsetWidth;
+      sendBtn.classList.add('sent');
+      form.classList.add('sent');
+      setTimeout(() => {
+        sendBtn.classList.remove('sent');
+        form.classList.remove('sent');
+      }, 750);
 
       addMessage(text, 'me');
       input.value = '';
