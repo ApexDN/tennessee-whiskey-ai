@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tennessee Whiskey Ai — Relationship Adviser</title>
+  <style>
+    :root {
+      --bg: #0b0706;
+      --panel: rgba(24, 15, 10, .86);
+      --panel-2: rgba(38, 24, 16, .88);
+      --gold: #e7b45a;
+      --gold-light: #ffd793;
+      --amber: #c46a1b;
+      --deep: #8a3b12;
+      --text: #f7ecd9;
+      --muted: #b9a58d;
+      --bubble-me: linear-gradient(135deg, #d47b22, #8a3b12);
+      --bubble-bot: rgba(58, 38, 24, .88);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 123, 34, .45) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(255, 215, 147, .32) 0%, transparent 38%),
+        radial-gradient(circle at 50% 105%, rgba(138, 59, 18, .6) 0%, transparent 48%),
+        linear-gradient(135deg, #120b08, #1d120c, #0b0706, #24150c);
+      background-size: 220% 220%, 200% 200%, 200% 200%, 300% 300%;
+      animation: bg-shift 16s ease-in-out infinite;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .5;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      background: radial-gradient(circle, #ffb347 0%, rgba(255,179,71,0) 70%);
+      top: -180px;
+      left: -140px;
+      animation: float-a 8s ease-in-out infinite;
+    }
+    body::after {
+      background: radial-gradient(circle, #a8501a 0%, rgba(168,80,26,0) 70%);
+      bottom: -200px;
+      right: -140px;
+      animation: float-b 10s ease-in-out infinite;
+    }
+
+    @keyframes bg-shift {
+      0%   { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
+      50%  { background-position: 100% 50%, 100% 30%, 60% 100%, 100% 50%; }
+      100% { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
+    }
+    @keyframes float-a {
+      0%, 100% { transform: translate(-40px, -30px) scale(1); }
+      50%      { transform: translate(100px, 80px) scale(1.3); }
+    }
+    @keyframes float-b {
+      0%, 100% { transform: translate(30px, 20px) scale(1); }
+      50%      { transform: translate(-110px, -90px) scale(1.25); }
+    }
+
+    .chat {
+      width: min(740px, 100%);
+      height: min(82vh, 740px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(231, 180, 90, .3);
+      background: linear-gradient(160deg, rgba(38, 24, 15, .94), rgba(14, 9, 6, .96));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 70px rgba(196, 106, 27, .18);
+      animation: chat-in .7s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .chat::before {
+      content: "";
+      position: absolute;
+      inset: -60% -160%;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 215, 147, .1) 50%, transparent 58%);
+      animation: shine 9s linear infinite;
+    }
+
+    @keyframes chat-in {
+      from { opacity: 0; transform: translateY(28px) scale(.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shine {
+      0%        { transform: translateX(-120%); }
+      65%, 100% { transform: translateX(120%); }
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(231, 180, 90, .12), transparent 70%);
+      border-bottom: 1px solid rgba(231, 180, 90, .22);
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #2a1608;
+      background: linear-gradient(135deg, #ffd793, #e7b45a 45%, #c46a1b);
+      box-shadow: 0 0 26px rgba(231, 180, 90, .38);
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .35px;
+      background: linear-gradient(90deg, #fff3dc, #e7b45a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(231, 180, 90, .65); }
+      50%      { box-shadow: 0 0 0 7px rgba(231, 180, 90, 0); }
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(231, 180, 90, .2);
+      background: rgba(231, 180, 90, .08);
+      color: var(--gold-light);
+      font-size: 16px;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .icon-btn:hover { background: rgba(231, 180, 90, .2); transform: translateY(-1px); }
+    #clear-btn { margin-left: auto; }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+      scroll-behavior: smooth;
+    }
+    .messages::-webkit-scrollbar { width: 8px; }
+    .messages::-webkit-scrollbar-thumb {
+      background: rgba(231, 180, 90, .35);
+      border-radius: 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      max-width: 86%;
+      animation: msg-in .38s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+    .row.me {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+      animation-name: msg-in-me;
+    }
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateX(-18px) translateY(8px) scale(.95); }
+      to   { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+    @keyframes msg-in-me {
+      from { opacity: 0; transform: translateX(18px) translateY(8px) scale(.95); }
+      to   { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+    }
+
+    .mini {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(231, 180, 90, .12);
+      border: 1px solid rgba(231, 180, 90, .3);
+    }
+    .row.me .mini {
+      color: #2a1608;
+      border: none;
+      background: linear-gradient(135deg, #ffd793, #c46a1b);
+    }
+
+    .bubble {
+      padding: 11px 15px;
+      border-radius: 17px 17px 17px 5px;
+      background: var(--bubble-bot);
+      border: 1px solid rgba(231, 180, 90, .16);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .28);
+      line-height: 1.5;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .row.me .bubble {
+      color: #fff5e6;
+      border-color: rgba(255, 215, 147, .28);
+      border-radius: 17px 17px 5px 17px;
+      background: var(--bubble-me);
+    }
+    .time {
+      display: block;
+      margin-top: 5px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .row.me .time { color: rgba(255, 245, 230, .75); text-align: right; }
+
+    .typing { display: flex; gap: 5px; padding: 13px 15px; }
+    .typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: blink 1.2s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink {
+      0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+      30%           { opacity: 1; transform: translateY(-4px); }
+    }
+
+    .quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px 0;
+      position: relative;
+      z-index: 2;
+      background: var(--panel-2);
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 180, 90, .35);
+      background: rgba(231, 180, 90, .06);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .18s ease, box-shadow .18s ease;
+    }
+    .chip:hover {
+      background: rgba(231, 180, 90, .18);
+      box-shadow: 0 0 16px rgba(231, 180, 90, .25);
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+      padding: 14px 18px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(38, 24, 16, .92), rgba(20, 12, 8, .94));
+      border-top: 1px solid rgba(231, 180, 90, .2);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(231, 180, 90, .22);
+      outline: none;
+      background: rgba(10, 6, 4, .55);
+      color: var(--text);
+      font-size: 14px;
+    }
+    input::placeholder { color: #8f7a66; }
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(231, 180, 90, .14);
+    }
+
+    button.send {
+      padding: 0 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffd793, #e7b45a 45%, #c46a1b);
+      color: #2a1608;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(196, 106, 27, .38);
+      transition: transform .16s ease, filter .16s ease;
+    }
+    button.send:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    button.send:active { transform: translateY(0); }
+
+    .hint {
+      padding: 8px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: 11px;
+      color: #a48d74;
+      background: var(--panel-2);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10;
+      background: rgba(6, 3, 2, .78);
+      backdrop-filter: blur(8px);
+    }
+    .overlay.open { display: flex; animation: fade-in .25s ease both; }
+
+    .modal {
+      width: min(440px, 100%);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(231, 180, 90, .32);
+      background: linear-gradient(160deg, #2a1a10, #120b07);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .7), 0 0 60px rgba(196, 106, 27, .22);
+      animation: chat-in .35s ease both;
+    }
+    .modal h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      background: linear-gradient(90deg, #fff3dc, #e7b45a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .modal p {
+      margin: 0 0 18px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(231, 180, 90, .2);
+      outline: none;
+      background: rgba(10, 6, 4, .55);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .field select:focus,
+    .field input:focus { border-color: var(--gold); }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .ghost {
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(231, 180, 90, .25);
+      background: rgba(231, 180, 90, .08);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .ghost:hover { background: rgba(231, 180, 90, .18); }
+    .error {
+      min-height: 16px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #ff9f8a;
+    }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat">
+    <header>
+      <div class="avatar">T</div>
+      <div>
+        <div class="title">Tennessee Whiskey Ai</div>
+        <div class="status"><span class="dot"></span> <span id="status-text">Online · relationship adviser</span></div>
+      </div>
+      <button class="icon-btn" id="clear-btn" title="Clear chat" aria-label="Clear chat">🗑</button>
+      <button class="icon-btn" id="settings-btn" title="API settings" aria-label="API settings">⚙</button>
+    </header>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <div class="quick">
+      <button type="button" class="chip" data-text="I want to get back with my ex">I want them back</button>
+      <button type="button" class="chip" data-text="I want to move on">I want to move on</button>
+      <button type="button" class="chip" data-text="I'm not sure what to do">I'm not sure</button>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <input id="input" placeholder="Tell me what happened..." maxlength="500" aria-label="Message" />
+      <button class="send" type="submit">Send</button>
+    </form>
+    <div class="hint">Private by design · nothing is stored or uploaded · 🗑 clears this chat</div>
+  </div>
+
+  <div class="overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-label="API settings">
+    <div class="modal">
+      <h2>API settings</h2>
+      <p>Use any OpenAI-compatible API. Your key stays in this tab's memory only — it is never saved, uploaded, or shared. Refreshing the page clears it. Leave the key blank to use the local adviser, where nothing leaves your device.</p>
+
+      <div class="field">
+        <label for="provider">Provider preset</label>
+        <select id="provider">
+          <option value="openai">OpenAI</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="base-url">Base URL</label>
+        <input id="base-url" placeholder="https://api.openai.com/v1" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="api-key">API key</label>
+        <input id="api-key" type="password" placeholder="sk-..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="model">Model</label>
+        <input id="model" placeholder="gpt-4o-mini" autocomplete="off" />
+      </div>
+
+      <div class="error" id="settings-error"></div>
+      <div class="modal-actions">
+        <button type="button" class="ghost" id="cancel-btn">Cancel</button>
+        <button class="send" type="button" id="save-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const messages = document.getElementById('messages');
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+    const statusText = document.getElementById('status-text');
+
+    const PRESETS = {
+      openai: { base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+      openrouter: { base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
+      groq: { base: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
+      custom: { base: '', model: '' }
+    };
+
+    ['oasis_provider', 'oasis_base', 'oasis_key', 'oasis_model',
+     'hehe_provider', 'hehe_base', 'hehe_key', 'hehe_model',
+     'tw_provider', 'tw_base', 'tw_key', 'tw_model'].forEach(key => {
+      try { localStorage.removeItem(key); } catch (_) {}
+    });
+
+    const settings = {
+      provider: 'openai',
+      base: PRESETS.openai.base,
+      key: '',
+      model: PRESETS.openai.model
+    };
+
+    function updateStatus() {
+      statusText.textContent = settings.key
+        ? 'AI connected · ' + settings.model
+        : 'Online · relationship adviser';
+    }
+    updateStatus();
+
+    const overlay = document.getElementById('settings-overlay');
+    const providerEl = document.getElementById('provider');
+    const baseEl = document.getElementById('base-url');
+    const keyEl = document.getElementById('api-key');
+    const modelEl = document.getElementById('model');
+    const settingsError = document.getElementById('settings-error');
+
+    function openSettings() {
+      providerEl.value = settings.provider;
+      baseEl.value = settings.base;
+      keyEl.value = settings.key;
+      modelEl.value = settings.model;
+      settingsError.textContent = '';
+      overlay.classList.add('open');
+      providerEl.focus();
+    }
+
+    function closeSettings() {
+      overlay.classList.remove('open');
+    }
+
+    document.getElementById('settings-btn').addEventListener('click', openSettings);
+    document.getElementById('cancel-btn').addEventListener('click', closeSettings);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSettings(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+
+    providerEl.addEventListener('change', () => {
+      const preset = PRESETS[providerEl.value];
+      baseEl.value = preset.base;
+      modelEl.value = preset.model;
+    });
+
+    document.getElementById('save-btn').addEventListener('click', () => {
+      const base = baseEl.value.trim();
+      const key = keyEl.value.trim();
+      const model = modelEl.value.trim();
+
+      if (key && (!base || !model)) {
+        settingsError.textContent = 'Base URL and model are required when using an API key.';
+        return;
+      }
+
+      settings.provider = providerEl.value;
+      settings.base = base;
+      settings.key = key;
+      settings.model = model;
+
+      updateStatus();
+      closeSettings();
+    });
+
+    const history = [];
+
+    function timeNow() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function addMessage(text, who) {
+      const row = document.createElement('div');
+      row.className = 'row ' + (who === 'me' ? 'me' : 'bot');
+
+      const mini = document.createElement('div');
+      mini.className = 'mini';
+      mini.textContent = who === 'me' ? 'You' : 'T';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+
+      const time = document.createElement('span');
+      time.className = 'time';
+      time.textContent = (who === 'me' ? 'You' : 'Tennessee Whiskey Ai') + ' · ' + timeNow();
+      bubble.appendChild(time);
+
+      row.append(mini, bubble);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+      history.push({ role: who === 'me' ? 'user' : 'assistant', text: text });
+    }
+
+    function showTyping() {
+      const row = document.createElement('div');
+      row.className = 'row bot';
+      row.id = 'typing-row';
+      row.innerHTML = '<div class="mini">T</div><div class="bubble typing"><span></span><span></span><span></span></div>';
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function hideTyping() {
+      document.getElementById('typing-row')?.remove();
+    }
+
+    const advice = {
+      getBack: [
+        'If you want them back, start with honest reflection: what went wrong, and what you would genuinely change. Then give them space and reach out once with a calm, respectful message — no guilt, no chasing.',
+        'Wanting them back is human, but your best chance is to heal first. Own your part, apologize clearly if you need to, and let consistency — not pressure — do the talking. Respect whatever they decide.',
+        'Before trying to win them back, ask yourself if you miss the person or the feeling. If it is the person, give them room, invite one honest conversation, and accept their answer gracefully.'
+      ],
+      moveOn: [
+        'Moving on starts with boundaries: mute or limit their socials, stop rereading old messages, and give yourself real space. Fill that time with routine, friends, and something that reminds you who you are.',
+        'It is okay to grieve — do not rush it. Let yourself feel it, then gently put energy into sleep, movement, and people who show up for you. If it feels too heavy, talking to a counselor can really help.',
+        'To move forward, make one small plan for each day this week instead of trying to forget them all at once. Progress is choosing yourself a little more each day, not flipping a switch.'
+      ],
+      unsure: [
+        'Tell me a bit more: do you want to win them back, or are you trying to move on? What happened between you two?',
+        'I can help either way. Are you hoping to get back together, or trying to let go? Share a little about the situation and I will give you practical, judgment-free advice.',
+        'Let us start with where you are right now. Do you want another chance with them, or do you want help moving forward?'
+      ]
+    };
+
+    function detectIntent(text) {
+      const t = text.toLowerCase();
+      const back = /get (back|them back|her back|him back)|get back together|win (them|her|him) back|reconcile|come back|second chance|still love|still care|miss (them|her|him)|want (them|her|him) back|fix (it|things|us)|make (it|things|us) right|apolog|why they left/i.test(t);
+      const move = /move on|let go|forget (them|her|him)|get over|broke up|breakup|ended (it|things|us)|no contact|stop thinking|healing|over (them|her|him)|moving forward|better off/i.test(t);
+      if (back && move) return 'unsure';
+      if (back) return 'getBack';
+      if (move) return 'moveOn';
+      return 'unsure';
+    }
+
+    function botReply(text) {
+      const t = text.toLowerCase();
+      if (/^(hi|hello|hey|yo)\b/.test(t)) return "Hey, I'm Tennessee Whiskey Ai 🥃 Your relationship adviser. Tell me what happened — do you want to get back together or move on?";
+      if (t.includes('how are you')) return "I'm here and ready to listen. What's going on with you and them?";
+      if (t.includes('name')) return "I'm Tennessee Whiskey Ai, a relationship adviser here to help you figure out your next step.";
+      if (t.includes('help')) return "Tell me: are you trying to get back with someone, or trying to move on? Share what happened and I'll give you honest, judgment-free advice.";
+      if (t.includes('time')) return 'It is ' + timeNow() + ' right now. 🥃';
+      if (t.includes('bye')) return 'Take care of yourself. Come back anytime you want to talk 🥃';
+
+      const pool = advice[detectIntent(text)];
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    async function aiReply(text) {
+      const response = await fetch(settings.base.replace(/\/+$/, '') + '/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + settings.key
+        },
+        body: JSON.stringify({
+          model: settings.model,
+          messages: [
+            {
+              role: 'system',
+              content: [
+                'You are Tennessee Whiskey Ai, a warm, smooth-talking but clear-headed relationship adviser.',
+                'First, infer from the user message whether they want to (a) get back together with an ex or partner, (b) move on, or (c) are unsure.',
+                'If they want to get back: encourage honest self-reflection, taking responsibility, giving the other person space, one respectful conversation, and accepting their decision. Never suggest manipulation, guilt-tripping, stalking, monitoring, or ignoring boundaries.',
+                'If they want to move on: validate their feelings, suggest no-contact or reduced contact, self-care routines, support from friends, and professional help when needed. Avoid toxic positivity.',
+                'If unsure: ask one or two short clarifying questions about what happened and what they want.',
+                'Use the user wording (her, him, them) when they provide it. Keep replies short (2-5 sentences), compassionate, and actionable. Do not claim to be a licensed therapist; suggest professional support for serious distress.'
+              ].join(' ')
+            },
+            ...history.slice(-11, -1).map(m => ({ role: m.role, content: m.text })),
+            { role: 'user', content: text }
+          ],
+          temperature: 0.7,
+          max_tokens: 250
+        })
+      });
+
+      if (!response.ok) {
+        let detail = '';
+        try { detail = (await response.json()).error?.message || ''; } catch (_) {}
+        throw new Error('API ' + response.status + (detail ? ': ' + detail : ''));
+      }
+
+      const data = await response.json();
+      const reply = data.choices?.[0]?.message?.content;
+      if (!reply) throw new Error('Empty reply from API');
+      return reply.trim();
+    }
+
+    const WELCOME = "Hi, I'm Tennessee Whiskey Ai 🥃 Your relationship adviser. Tell me what happened — do you want to get back together or move on? I'll give you honest, judgment-free advice.";
+    addMessage(WELCOME, 'bot');
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      messages.replaceChildren();
+      history.length = 0;
+      addMessage(WELCOME, 'bot');
+      input.focus();
+    });
+
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        input.value = chip.dataset.text;
+        form.requestSubmit();
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'me');
+      input.value = '';
+      input.focus();
+      showTyping();
+
+      try {
+        let reply;
+        if (settings.key) {
+          reply = await aiReply(text);
+        } else {
+          await new Promise(r => setTimeout(r, 450 + Math.random() * 700));
+          reply = botReply(text);
+        }
+        hideTyping();
+        addMessage(reply, 'bot');
+      } catch (err) {
+        hideTyping();
+        addMessage('API error: ' + err.message + '\n\nLocal fallback: ' + botReply(text), 'bot');
+      }
+    });
+  </script>
+</body>
+</html>
