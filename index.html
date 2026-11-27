@@ -6,19 +6,19 @@
   <title>Tennessee Whiskey Ai · සබඳතා උපදේශක</title>
   <style>
     :root {
-      --bg: #0b0706;
-      --night: #130b14;
-      --plum: #2a0f1d;
-      --panel: rgba(24, 15, 10, .86);
-      --panel-2: rgba(38, 24, 16, .88);
-      --gold: #e7b45a;
-      --gold-light: #ffd793;
-      --amber: #c46a1b;
-      --deep: #8a3b12;
-      --text: #f7ecd9;
-      --muted: #b9a58d;
-      --bubble-me: linear-gradient(135deg, #d47b22, #8a3b12);
-      --bubble-bot: rgba(58, 38, 24, .88);
+      --bg: #050203;
+      --night: #120407;
+      --plum: #3a0a12;
+      --panel: rgba(22, 6, 9, .9);
+      --panel-2: rgba(36, 8, 12, .9);
+      --gold: #e63946;
+      --gold-light: #ff9aa2;
+      --amber: #b3122b;
+      --deep: #5c0714;
+      --text: #f9e9e9;
+      --muted: #bfa0a3;
+      --bubble-me: linear-gradient(135deg, #c9182f, #5c0714);
+      --bubble-bot: rgba(42, 10, 13, .9);
     }
 
     * { box-sizing: border-box; }
@@ -36,11 +36,11 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
-        radial-gradient(circle at 12% 18%, rgba(255, 138, 61, .42) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(255, 215, 147, .3) 0%, transparent 36%),
-        radial-gradient(circle at 50% 108%, rgba(138, 59, 18, .62) 0%, transparent 48%),
-        radial-gradient(circle at 78% 82%, rgba(122, 30, 80, .42) 0%, transparent 42%),
-        linear-gradient(135deg, #120b08, #1d120c, #0b0706, #24150c);
+        radial-gradient(circle at 12% 18%, rgba(230, 57, 70, .38) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(255, 154, 162, .3) 0%, transparent 36%),
+        radial-gradient(circle at 50% 108%, rgba(120, 8, 24, .65) 0%, transparent 48%),
+        radial-gradient(circle at 78% 82%, rgba(120, 8, 32, .45) 0%, transparent 42%),
+        linear-gradient(135deg, #0a0305, #1a0508, #050203, #22060b);
       background-size: 220% 220%, 200% 200%, 200% 200%, 220% 220%, 300% 300%;
       animation: bg-shift 14s ease-in-out infinite;
     }
@@ -58,13 +58,13 @@
       pointer-events: none;
     }
     body::before {
-      background: radial-gradient(circle, #ffb347 0%, rgba(255,179,71,0) 70%);
+      background: radial-gradient(circle, #ff5c68 0%, rgba(255,92,104,0) 70%);
       top: -180px;
       left: -140px;
       animation: float-a 8s ease-in-out infinite;
     }
     body::after {
-      background: radial-gradient(circle, #a8501a 0%, rgba(168,80,26,0) 70%);
+      background: radial-gradient(circle, #8e1b2c 0%, rgba(142,27,44,0) 70%);
       bottom: -200px;
       right: -140px;
       animation: float-b 10s ease-in-out infinite;
@@ -95,9 +95,9 @@
       position: absolute;
       bottom: -90px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 215, 147, .9), rgba(196, 106, 27, .18) 60%, transparent 72%);
-      border: 1px solid rgba(255, 215, 147, .28);
-      box-shadow: 0 0 20px rgba(231, 180, 90, .4);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 154, 162, .9), rgba(179, 18, 43, .18) 60%, transparent 72%);
+      border: 1px solid rgba(255, 154, 162, .28);
+      box-shadow: 0 0 20px rgba(230, 57, 70, .4);
       animation: rise linear infinite;
     }
     @keyframes rise {
@@ -119,10 +119,10 @@
       width: 72vmin;
       height: 72vmin;
       border-radius: 50%;
-      border: 1px solid rgba(231, 180, 90, .12);
-      border-top-color: rgba(255, 215, 147, .55);
-      border-right-color: rgba(160, 40, 100, .4);
-      box-shadow: inset 0 0 90px rgba(196, 106, 27, .12);
+      border: 1px solid rgba(230, 57, 70, .12);
+      border-top-color: rgba(255, 154, 162, .55);
+      border-right-color: rgba(179, 18, 43, .45);
+      box-shadow: inset 0 0 90px rgba(179, 18, 43, .12);
       animation: spin 24s linear infinite;
     }
     .bg-rings span:nth-child(1) { top: -22vmin; right: -18vmin; }
@@ -131,8 +131,8 @@
       left: -20vmin;
       animation-direction: reverse;
       animation-duration: 32s;
-      border-top-color: rgba(160, 40, 100, .5);
-      border-right-color: rgba(255, 215, 147, .45);
+      border-top-color: rgba(179, 18, 43, .55);
+      border-right-color: rgba(255, 154, 162, .45);
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -145,10 +145,10 @@
       z-index: 1;
       overflow: hidden;
       border-radius: 22px;
-      border: 1px solid rgba(231, 180, 90, .3);
-      background: linear-gradient(160deg, rgba(38, 24, 15, .94), rgba(14, 9, 6, .96));
+      border: 1px solid rgba(230, 57, 70, .3);
+      background: linear-gradient(160deg, rgba(36, 8, 12, .96), rgba(12, 3, 5, .97));
       backdrop-filter: blur(18px);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 70px rgba(196, 106, 27, .18);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 70px rgba(179, 18, 43, .18);
       animation: chat-in .7s cubic-bezier(.2, .8, .2, 1) both;
     }
 
@@ -158,7 +158,7 @@
       inset: -60% -160%;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(115deg, transparent 42%, rgba(255, 215, 147, .1) 50%, transparent 58%);
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 154, 162, .1) 50%, transparent 58%);
       animation: shine 9s linear infinite;
     }
 
@@ -178,8 +178,8 @@
       padding: 16px 20px;
       position: relative;
       z-index: 2;
-      background: linear-gradient(90deg, rgba(231, 180, 90, .12), transparent 70%);
-      border-bottom: 1px solid rgba(231, 180, 90, .22);
+      background: linear-gradient(90deg, rgba(230, 57, 70, .12), transparent 70%);
+      border-bottom: 1px solid rgba(230, 57, 70, .22);
     }
 
     .avatar {
@@ -192,9 +192,9 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 22px;
       font-weight: 700;
-      color: #2a1608;
-      background: linear-gradient(135deg, #ffd793, #e7b45a 45%, #c46a1b);
-      box-shadow: 0 0 26px rgba(231, 180, 90, .38);
+      color: #1a0306;
+      background: linear-gradient(135deg, #ff9aa2, #e63946 45%, #b3122b);
+      box-shadow: 0 0 26px rgba(230, 57, 70, .38);
     }
 
     .title {
@@ -202,7 +202,7 @@
       font-size: 18px;
       font-weight: 700;
       letter-spacing: .35px;
-      background: linear-gradient(90deg, #fff3dc, #e7b45a);
+      background: linear-gradient(90deg, #ffe3e4, #e63946);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -222,8 +222,8 @@
       animation: pulse 2s ease-in-out infinite;
     }
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(231, 180, 90, .65); }
-      50%      { box-shadow: 0 0 0 7px rgba(231, 180, 90, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, .65); }
+      50%      { box-shadow: 0 0 0 7px rgba(230, 57, 70, 0); }
     }
 
     .icon-btn {
@@ -232,15 +232,16 @@
       flex: 0 0 36px;
       padding: 0;
       border-radius: 10px;
-      border: 1px solid rgba(231, 180, 90, .2);
-      background: rgba(231, 180, 90, .08);
+      border: 1px solid rgba(230, 57, 70, .2);
+      background: rgba(230, 57, 70, .08);
       color: var(--gold-light);
       font-size: 16px;
       cursor: pointer;
       transition: background .18s ease, transform .18s ease;
     }
-    .icon-btn:hover { background: rgba(231, 180, 90, .2); transform: translateY(-1px); }
-    #clear-btn { margin-left: auto; }
+    .icon-btn:hover { background: rgba(230, 57, 70, .2); transform: translateY(-1px); }
+    #lang-btn { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .4px; }
+    #clear-btn { margin-left: 0; }
 
     .messages {
       flex: 1;
@@ -255,7 +256,7 @@
     }
     .messages::-webkit-scrollbar { width: 8px; }
     .messages::-webkit-scrollbar-thumb {
-      background: rgba(231, 180, 90, .35);
+      background: rgba(230, 57, 70, .35);
       border-radius: 8px;
     }
 
@@ -291,20 +292,20 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--gold-light);
-      background: rgba(231, 180, 90, .12);
-      border: 1px solid rgba(231, 180, 90, .3);
+      background: rgba(230, 57, 70, .12);
+      border: 1px solid rgba(230, 57, 70, .3);
     }
     .row.me .mini {
-      color: #2a1608;
+      color: #1a0306;
       border: none;
-      background: linear-gradient(135deg, #ffd793, #c46a1b);
+      background: linear-gradient(135deg, #ff9aa2, #b3122b);
     }
 
     .bubble {
       padding: 11px 15px;
       border-radius: 17px 17px 17px 5px;
       background: var(--bubble-bot);
-      border: 1px solid rgba(231, 180, 90, .16);
+      border: 1px solid rgba(230, 57, 70, .16);
       box-shadow: 0 8px 20px rgba(0, 0, 0, .28);
       line-height: 1.5;
       font-size: 14px;
@@ -312,8 +313,8 @@
       word-break: break-word;
     }
     .row.me .bubble {
-      color: #fff5e6;
-      border-color: rgba(255, 215, 147, .28);
+      color: #fff0f1;
+      border-color: rgba(255, 154, 162, .28);
       border-radius: 17px 17px 5px 17px;
       background: var(--bubble-me);
       animation: sent-glow 1s ease-out;
@@ -321,12 +322,12 @@
     .row.bot .bubble { animation: bot-glow .9s ease-out; }
 
     @keyframes sent-glow {
-      0%   { box-shadow: 0 0 0 0 rgba(255, 215, 147, .5), 0 8px 20px rgba(0, 0, 0, .28); }
-      100% { box-shadow: 0 0 0 20px rgba(255, 215, 147, 0), 0 8px 20px rgba(0, 0, 0, .28); }
+      0%   { box-shadow: 0 0 0 0 rgba(255, 154, 162, .5), 0 8px 20px rgba(0, 0, 0, .28); }
+      100% { box-shadow: 0 0 0 20px rgba(255, 154, 162, 0), 0 8px 20px rgba(0, 0, 0, .28); }
     }
     @keyframes bot-glow {
-      0%   { box-shadow: 0 0 0 0 rgba(231, 180, 90, .38), 0 8px 20px rgba(0, 0, 0, .28); }
-      100% { box-shadow: 0 0 0 16px rgba(231, 180, 90, 0), 0 8px 20px rgba(0, 0, 0, .28); }
+      0%   { box-shadow: 0 0 0 0 rgba(230, 57, 70, .38), 0 8px 20px rgba(0, 0, 0, .28); }
+      100% { box-shadow: 0 0 0 16px rgba(230, 57, 70, 0), 0 8px 20px rgba(0, 0, 0, .28); }
     }
     .time {
       display: block;
@@ -334,7 +335,7 @@
       font-size: 10px;
       color: var(--muted);
     }
-    .row.me .time { color: rgba(255, 245, 230, .75); text-align: right; }
+    .row.me .time { color: rgba(255, 240, 241, .78); text-align: right; }
 
     .typing { display: flex; gap: 5px; padding: 13px 15px; }
     .typing span {
@@ -363,8 +364,8 @@
     .chip {
       padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(231, 180, 90, .35);
-      background: rgba(231, 180, 90, .06);
+      border: 1px solid rgba(230, 57, 70, .35);
+      background: rgba(230, 57, 70, .06);
       color: var(--gold-light);
       font-size: 12px;
       font-weight: 600;
@@ -372,8 +373,8 @@
       transition: background .18s ease, box-shadow .18s ease;
     }
     .chip:hover {
-      background: rgba(231, 180, 90, .18);
-      box-shadow: 0 0 16px rgba(231, 180, 90, .25);
+      background: rgba(230, 57, 70, .18);
+      box-shadow: 0 0 16px rgba(230, 57, 70, .25);
     }
 
     form {
@@ -382,36 +383,36 @@
       padding: 14px 18px;
       position: relative;
       z-index: 2;
-      background: linear-gradient(90deg, rgba(38, 24, 16, .92), rgba(20, 12, 8, .94));
-      border-top: 1px solid rgba(231, 180, 90, .2);
+      background: linear-gradient(90deg, rgba(36, 8, 12, .94), rgba(20, 5, 8, .96));
+      border-top: 1px solid rgba(230, 57, 70, .2);
     }
     input {
       flex: 1;
       min-width: 0;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(231, 180, 90, .22);
+      border: 1px solid rgba(230, 57, 70, .22);
       outline: none;
-      background: rgba(10, 6, 4, .55);
+      background: rgba(8, 2, 4, .6);
       color: var(--text);
       font-size: 14px;
     }
-    input::placeholder { color: #8f7a66; }
+    input::placeholder { color: #a07a80; }
     input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(231, 180, 90, .14);
+      box-shadow: 0 0 0 3px rgba(230, 57, 70, .14);
     }
 
     button.send {
       padding: 0 20px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ffd793, #e7b45a 45%, #c46a1b);
-      color: #2a1608;
+      background: linear-gradient(135deg, #ff9aa2, #e63946 45%, #b3122b);
+      color: #1a0306;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(196, 106, 27, .38);
+      box-shadow: 0 8px 20px rgba(179, 18, 43, .38);
       transition: transform .16s ease, filter .16s ease;
     }
     button.send:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -426,9 +427,9 @@
       100% { transform: scale(1); }
     }
     @keyframes form-flash {
-      0%   { box-shadow: inset 0 0 0 0 rgba(255, 215, 147, .25); }
-      35%  { box-shadow: inset 0 0 55px 0 rgba(255, 215, 147, .12); }
-      100% { box-shadow: inset 0 0 0 0 rgba(255, 215, 147, 0); }
+      0%   { box-shadow: inset 0 0 0 0 rgba(255, 154, 162, .25); }
+      35%  { box-shadow: inset 0 0 55px 0 rgba(255, 154, 162, .12); }
+      100% { box-shadow: inset 0 0 0 0 rgba(255, 154, 162, 0); }
     }
 
     .hint {
@@ -437,7 +438,7 @@
       z-index: 2;
       text-align: center;
       font-size: 11px;
-      color: #a48d74;
+      color: #b08a90;
       background: var(--panel-2);
     }
 
@@ -449,7 +450,7 @@
       justify-content: center;
       padding: 20px;
       z-index: 10;
-      background: rgba(6, 3, 2, .78);
+      background: rgba(4, 1, 2, .82);
       backdrop-filter: blur(8px);
     }
     .overlay.open { display: flex; animation: fade-in .25s ease both; }
@@ -458,16 +459,16 @@
       width: min(440px, 100%);
       padding: 24px;
       border-radius: 18px;
-      border: 1px solid rgba(231, 180, 90, .32);
-      background: linear-gradient(160deg, #2a1a10, #120b07);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, .7), 0 0 60px rgba(196, 106, 27, .22);
+      border: 1px solid rgba(230, 57, 70, .32);
+      background: linear-gradient(160deg, #1e070a, #0b0305);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .7), 0 0 60px rgba(179, 18, 43, .22);
       animation: chat-in .35s ease both;
     }
     .modal h2 {
       margin: 0 0 8px;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 20px;
-      background: linear-gradient(90deg, #fff3dc, #e7b45a);
+      background: linear-gradient(90deg, #ffe3e4, #e63946);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -490,9 +491,9 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(231, 180, 90, .2);
+      border: 1px solid rgba(230, 57, 70, .2);
       outline: none;
-      background: rgba(10, 6, 4, .55);
+      background: rgba(8, 2, 4, .6);
       color: var(--text);
       font-size: 14px;
     }
@@ -507,19 +508,19 @@
     .ghost {
       padding: 0 18px;
       border-radius: 12px;
-      border: 1px solid rgba(231, 180, 90, .25);
-      background: rgba(231, 180, 90, .08);
+      border: 1px solid rgba(230, 57, 70, .25);
+      background: rgba(230, 57, 70, .08);
       color: var(--text);
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
     }
-    .ghost:hover { background: rgba(231, 180, 90, .18); }
+    .ghost:hover { background: rgba(230, 57, 70, .18); }
     .error {
       min-height: 16px;
       margin-top: 8px;
       font-size: 12px;
-      color: #ff9f8a;
+      color: #ff8a92;
     }
     @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -539,6 +540,7 @@
         <div class="title">Tennessee Whiskey Ai</div>
         <div class="status"><span class="dot"></span> <span id="status-text">මාර්ගගත · සබඳතා උපදේශක</span></div>
       </div>
+      <button class="icon-btn" id="lang-btn" title="Switch language" aria-label="Switch language">EN</button>
       <button class="icon-btn" id="clear-btn" title="චැට් එක මකන්න" aria-label="චැට් එක මකන්න">🗑</button>
       <button class="icon-btn" id="settings-btn" title="API සැකසුම්" aria-label="API සැකසුම්">⚙</button>
     </header>
@@ -619,10 +621,74 @@
       model: PRESETS.openai.model
     };
 
+    let currentLang = 'si';
+
+    const UI = {
+      si: {
+        title: 'Tennessee Whiskey Ai · සබඳතා උපදේශක',
+        status: 'මාර්ගගත · සබඳතා උපදේශක',
+        connected: 'AI සම්බන්ධයි',
+        placeholder: 'මොකද වුණේ කියන්න...',
+        send: 'යවන්න',
+        hint: 'පෞද්ගලිකයි · කිසිම දත්තයක් සේව් වෙන්නේ නෑ · 🗑 චැට් එක මකන්න',
+        chips: ['ආපහු එකතු වෙන්න ඕනේ', 'ඉදිරියට යන්න ඕනේ', 'මට හිතාගන්න බෑ'],
+        chipTexts: ['මට එයාව ආපහු ඕනේ', 'මට ඉදිරියට යන්න ඕනේ', 'මට හිතාගන්න බෑ මොකක්ද කරන්නේ කියලා'],
+        clear: 'චැට් එක මකන්න',
+        settings: 'API සැකසුම්',
+        langBtn: 'EN',
+        langTitle: 'Switch to English',
+        modalTitle: 'API සැකසුම්',
+        modalDesc: 'ඕනෑම OpenAI අනුකූල API එකක් පාවිච්චි කරන්න පුළුවන්. ඔයාගේ key එක මේ tab එකේ memory එකේ විතරයි තියෙන්නේ. කවදාවත් save වෙන්නේ නෑ, upload වෙන්නේ නෑ, කාත් එක්කවත් බෙදාගන්නේ නෑ. Refresh කළොත් මැකිලා යනවා. Key එක හිස්ව තිබ්බොත් දේශීය උපදේශකයා පාවිච්චි වෙනවා. එතකොට කිසිම දෙයක් උපාංගයෙන් එළියට යන්නේ නෑ.',
+        provider: 'සැපයුම්කරු',
+        base: 'Base URL',
+        key: 'API key',
+        model: 'Model',
+        cancel: 'අවලංගු කරන්න',
+        save: 'සේව් කරන්න',
+        error: 'API key එකක් දානවා නම් Base URL සහ Model අනිවාර්යයි.',
+        welcome: "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න. ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.",
+        hi: "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න. ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ?",
+        how: 'මම මෙතන ඉන්නවා, අහන්න සූදානම්. ඔයායි එයායි මොකද වෙන්නේ?',
+        name: 'මම Tennessee Whiskey Ai. ඔයාට ඊළඟ පියවර තේරුම් ගන්න උදව් කරන සබඳතා උපදේශකයෙක්.',
+        help: 'කියන්න: කෙනෙක් එක්ක ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මොකද වුණේ කියන්න, මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.',
+        bye: 'ඔයාගේ හිත බලාගන්න. ආයෙත් කතා කරන්න ඕනේ වුණහම එන්න 🥃'
+      },
+      en: {
+        title: 'Tennessee Whiskey Ai · Relationship Adviser',
+        status: 'Online · relationship adviser',
+        connected: 'AI connected',
+        placeholder: 'Tell me what happened...',
+        send: 'Send',
+        hint: 'Private by design · nothing is stored or uploaded · 🗑 clears this chat',
+        chips: ['I want them back', 'I want to move on', "I'm not sure"],
+        chipTexts: ['I want to get back with my ex', 'I want to move on', "I'm not sure what to do"],
+        clear: 'Clear chat',
+        settings: 'API settings',
+        langBtn: 'සිං',
+        langTitle: 'Switch to Sinhala',
+        modalTitle: 'API settings',
+        modalDesc: 'Use any OpenAI compatible API. Your key stays in this tab memory only. It is never saved, uploaded, or shared. Refreshing the page clears it. Leave the key blank to use the local adviser, where nothing leaves your device.',
+        provider: 'Provider',
+        base: 'Base URL',
+        key: 'API key',
+        model: 'Model',
+        cancel: 'Cancel',
+        save: 'Save',
+        error: 'Base URL and model are required when using an API key.',
+        welcome: "Hi, I'm Tennessee Whiskey Ai 🥃 Your relationship adviser. Tell me what happened. Do you want to get back together or move on? I'll give you honest advice without judgment.",
+        hi: "Hey, I'm Tennessee Whiskey Ai 🥃 Your relationship adviser. Tell me what happened. Do you want to get back together or move on?",
+        how: "I'm here and ready to listen. What's going on with you and them?",
+        name: "I'm Tennessee Whiskey Ai, a relationship adviser here to help you figure out your next step.",
+        help: "Tell me: are you trying to get back with someone, or trying to move on? Share what happened and I'll give you honest advice without judgment.",
+        bye: 'Take care of yourself. Come back anytime you want to talk 🥃'
+      }
+    };
+
     function updateStatus() {
+      const t = UI[currentLang];
       statusText.textContent = settings.key
-        ? 'AI සම්බන්ධයි · ' + settings.model
-        : 'මාර්ගගත · සබඳතා උපදේශක';
+        ? t.connected + ' · ' + settings.model
+        : t.status;
     }
     updateStatus();
 
@@ -652,6 +718,51 @@
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSettings(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
 
+    function applyLanguage() {
+      const t = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = t.title;
+      updateStatus();
+      input.placeholder = t.placeholder;
+      input.setAttribute('aria-label', t.placeholder);
+      form.querySelector('.send').textContent = t.send;
+      document.querySelector('.hint').textContent = t.hint;
+      document.querySelectorAll('.chip').forEach((chip, i) => {
+        chip.textContent = t.chips[i];
+        chip.dataset.text = t.chipTexts[i];
+      });
+
+      const clearBtn = document.getElementById('clear-btn');
+      clearBtn.title = t.clear;
+      clearBtn.setAttribute('aria-label', t.clear);
+      const settingsBtn = document.getElementById('settings-btn');
+      settingsBtn.title = t.settings;
+      settingsBtn.setAttribute('aria-label', t.settings);
+      const langBtn = document.getElementById('lang-btn');
+      langBtn.textContent = t.langBtn;
+      langBtn.title = t.langTitle;
+      langBtn.setAttribute('aria-label', t.langTitle);
+
+      document.querySelector('.modal h2').textContent = t.modalTitle;
+      document.querySelector('.modal p').textContent = t.modalDesc;
+      document.querySelector('label[for="provider"]').textContent = t.provider;
+      document.querySelector('label[for="base-url"]').textContent = t.base;
+      document.querySelector('label[for="api-key"]').textContent = t.key;
+      document.querySelector('label[for="model"]').textContent = t.model;
+      document.getElementById('cancel-btn').textContent = t.cancel;
+      document.getElementById('save-btn').textContent = t.save;
+      settingsError.textContent = '';
+    }
+
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      currentLang = currentLang === 'si' ? 'en' : 'si';
+      applyLanguage();
+      messages.replaceChildren();
+      history.length = 0;
+      addMessage(UI[currentLang].welcome, 'bot');
+      input.focus();
+    });
+
     providerEl.addEventListener('change', () => {
       const preset = PRESETS[providerEl.value];
       baseEl.value = preset.base;
@@ -664,7 +775,7 @@
       const model = modelEl.value.trim();
 
       if (key && (!base || !model)) {
-        settingsError.textContent = 'API key එකක් දානවා නම් Base URL සහ Model අනිවාර්යයි.';
+        settingsError.textContent = UI[currentLang].error;
         return;
       }
 
@@ -709,7 +820,7 @@
 
       const mini = document.createElement('div');
       mini.className = 'mini';
-      mini.textContent = who === 'me' ? 'ඔ' : 'T';
+      mini.textContent = who === 'me' ? (currentLang === 'si' ? 'ඔ' : 'Y') : 'T';
 
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
@@ -718,7 +829,7 @@
 
       const time = document.createElement('span');
       time.className = 'time';
-      time.textContent = (who === 'me' ? 'ඔයා' : 'Tennessee Whiskey Ai') + ' · ' + timeNow();
+      time.textContent = (who === 'me' ? (currentLang === 'si' ? 'ඔයා' : 'You') : 'Tennessee Whiskey Ai') + ' · ' + timeNow();
       bubble.appendChild(time);
 
       row.append(mini, bubble);
@@ -741,21 +852,40 @@
     }
 
     const advice = {
-      getBack: [
-        'ආපහු එකතු වෙන්න ඕනේ නම් මුලින්ම හොඳට හිතන්න: මොකද වැරැද්දේ, ඔයා ඇත්තටම මොකක්ද වෙනස් කරන්නේ? ඊට පස්සේ එයාට ඉඩ දීලා සන්සුන්ව, ගෞරවයෙන් එක පණිවිඩයක් යවන්න · බල කරන්න එපා, පස්සේ පනින්න එපා.',
-        'එයාව ආපහු ඕනේ වෙන එක සාමාන්‍යයි. ඒත් හොඳම ක්‍රමය මුලින් ඔයාම සුව වෙන එක. ඔයාගේ වැරැද්ද පිළිගන්න, ඕනේ නම් පැහැදිලිව සමාව ඉල්ලන්න, පීඩනය නෙවෙයි ස්ථිරභාවය කතා කරන්න දෙන්න. එයාගේ තීරණයට ගෞරව කරන්න.',
-        'ආපහු දිනාගන්න කලින් අහන්න: ඔයා මිස් වෙන්නේ එයාවද, නැත්නම් ඒ හැඟීමද? එයාව නම්, ඉඩ දීලා එක අවංක කතාවකට ආරාධනා කරන්න, උත්තරේ සන්සුන්ව පිළිගන්න.'
-      ],
-      moveOn: [
-        'ඉදිරියට යන්න මුලින්ම සීමා දාගන්න: සෝෂල් මීඩියා mute කරන්න, පරණ මැසේජ් ආයෙත් කියවන්න එපා, ඇත්තටම ඉඩක් දෙන්න. ඒ කාලේ දිනපතා පුරුදු, යාළුවෝ සහ ඔයාවම මතක් කරන දේවල් වලින් පුරවන්න.',
-        'දුක හිතෙන එක සාමාන්‍යයි · ඉක්මන් වෙන්න එපා. හැඟීම් දැනෙන්න දීලා, හොඳට නිදාගන්න, ඇවිදින්න, ඔයාට තියෙන අය එක්ක ඉන්න. ගොඩක් බර නම් කවුන්සිලර් කෙනෙක් එක්ක කතා කරන එක ගොඩක් උදව් වෙනවා.',
-        'ඉදිරියට යන්න එකපාරටම අමතක කරන්න හදන්න එපා · මේ සතියේ හැමදාටම පොඩි සැලැස්මක් හදාගන්න. ප්‍රගතිය කියන්නේ ඔයාවම ටිකෙන් ටික ආයෙත් තෝරගන්න එක.'
-      ],
-      unsure: [
-        'ටිකක් වැඩියෙන් කියන්නකෝ: එයාව ආපහු දිනාගන්නද ඕනේ, නැත්නම් අතහරින්නද ඕනේ? ඔයා දෙන්නා අතරේ මොකද වුණේ?',
-        'මට දෙකම ගැන උදව් කරන්න පුළුවන්. ආපහු එකතු වෙන්නද හදන්නේ, නැත්නම් අතහරින්නද? ටිකක් කියන්න, මම ප්‍රායෝගිකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.',
-        'අපි ඔයා ඉන්න තැන ඉඳන් පටන් ගමු. එයාට තව අවස්ථාවක් ඕනේද, නැත්නම් ඉදිරියට යන්න උදව් ඕනේද?'
-      ]
+      si: {
+        getBack: [
+          'ආපහු එකතු වෙන්න ඕනේ නම් මුලින්ම හොඳට හිතන්න: මොකද වැරැද්දේ, ඔයා ඇත්තටම මොකක්ද වෙනස් කරන්නේ? ඊට පස්සේ එයාට ඉඩ දීලා සන්සුන්ව, ගෞරවයෙන් එක පණිවිඩයක් යවන්න · බල කරන්න එපා, පස්සේ පනින්න එපා.',
+          'එයාව ආපහු ඕනේ වෙන එක සාමාන්‍යයි. ඒත් හොඳම ක්‍රමය මුලින් ඔයාම සුව වෙන එක. ඔයාගේ වැරැද්ද පිළිගන්න, ඕනේ නම් පැහැදිලිව සමාව ඉල්ලන්න, පීඩනය නෙවෙයි ස්ථිරභාවය කතා කරන්න දෙන්න. එයාගේ තීරණයට ගෞරව කරන්න.',
+          'ආපහු දිනාගන්න කලින් අහන්න: ඔයා මිස් වෙන්නේ එයාවද, නැත්නම් ඒ හැඟීමද? එයාව නම්, ඉඩ දීලා එක අවංක කතාවකට ආරාධනා කරන්න, උත්තරේ සන්සුන්ව පිළිගන්න.'
+        ],
+        moveOn: [
+          'ඉදිරියට යන්න මුලින්ම සීමා දාගන්න: සෝෂල් මීඩියා mute කරන්න, පරණ මැසේජ් ආයෙත් කියවන්න එපා, ඇත්තටම ඉඩක් දෙන්න. ඒ කාලේ දිනපතා පුරුදු, යාළුවෝ සහ ඔයාවම මතක් කරන දේවල් වලින් පුරවන්න.',
+          'දුක හිතෙන එක සාමාන්‍යයි · ඉක්මන් වෙන්න එපා. හැඟීම් දැනෙන්න දීලා, හොඳට නිදාගන්න, ඇවිදින්න, ඔයාට තියෙන අය එක්ක ඉන්න. ගොඩක් බර නම් කවුන්සිලර් කෙනෙක් එක්ක කතා කරන එක ගොඩක් උදව් වෙනවා.',
+          'ඉදිරියට යන්න එකපාරටම අමතක කරන්න හදන්න එපා · මේ සතියේ හැමදාටම පොඩි සැලැස්මක් හදාගන්න. ප්‍රගතිය කියන්නේ ඔයාවම ටිකෙන් ටික ආයෙත් තෝරගන්න එක.'
+        ],
+        unsure: [
+          'ටිකක් වැඩියෙන් කියන්නකෝ: එයාව ආපහු දිනාගන්නද ඕනේ, නැත්නම් අතහරින්නද ඕනේ? ඔයා දෙන්නා අතරේ මොකද වුණේ?',
+          'මට දෙකම ගැන උදව් කරන්න පුළුවන්. ආපහු එකතු වෙන්නද හදන්නේ, නැත්නම් අතහරින්නද? ටිකක් කියන්න, මම ප්‍රායෝගිකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.',
+          'අපි ඔයා ඉන්න තැන ඉඳන් පටන් ගමු. එයාට තව අවස්ථාවක් ඕනේද, නැත්නම් ඉදිරියට යන්න උදව් ඕනේද?'
+        ]
+      },
+      en: {
+        getBack: [
+          'If you want them back, start with honest reflection: what went wrong, and what would you genuinely change? Then give them space and reach out once with a calm, respectful message. No guilt, no chasing.',
+          'Wanting them back is human, but your best chance is to heal first. Own your part, apologize clearly if you need to, and let consistency, not pressure, do the talking. Respect whatever they decide.',
+          'Before trying to win them back, ask yourself if you miss the person or the feeling. If it is the person, give them room, invite one honest conversation, and accept their answer gracefully.'
+        ],
+        moveOn: [
+          'Moving on starts with boundaries: mute or limit their socials, stop rereading old messages, and give yourself real space. Fill that time with routine, friends, and something that reminds you who you are.',
+          'It is okay to grieve. Do not rush it. Let yourself feel it, then gently put energy into sleep, movement, and people who show up for you. If it feels too heavy, talking to a counselor can really help.',
+          'To move forward, make one small plan for each day this week instead of trying to forget them all at once. Progress is choosing yourself a little more each day, not flipping a switch.'
+        ],
+        unsure: [
+          'Tell me a bit more: do you want to win them back, or are you trying to move on? What happened between you two?',
+          'I can help either way. Are you hoping to get back together, or trying to let go? Share a little about the situation and I will give you practical advice without judgment.',
+          'Let us start with where you are right now. Do you want another chance with them, or do you want help moving forward?'
+        ]
+      }
     };
 
     function detectIntent(text) {
@@ -770,14 +900,17 @@
 
     function botReply(text) {
       const t = text.toLowerCase();
-      if (/^(hi|hello|hey|yo)\b/.test(t) || t.startsWith('ආයුබෝවන්') || t.startsWith('හායි')) return "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න · ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ?";
-      if (t.includes('how are you') || t.includes('කොහොමද')) return "මම මෙතන ඉන්නවා, අහන්න සූදානම්. ඔයායි එයායි මොකද වෙන්නේ?";
-      if (t.includes('name') || t.includes('නම')) return "මම Tennessee Whiskey Ai · ඔයාට ඊළඟ පියවර තේරුම් ගන්න උදව් කරන සබඳතා උපදේශකයෙක්.";
-      if (t.includes('help') || t.includes('උදව්')) return "කියන්න: කෙනෙක් එක්ක ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මොකද වුණේ කියන්න, මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
-      if (t.includes('time') || t.includes('වෙලාව')) return 'දැන් වෙලාව ' + timeNow() + ' 🥃';
-      if (t.includes('bye') || t.includes('ගිහින්')) return 'ඔයාගේ හිත බලාගන්න. ආයෙත් කතා කරන්න ඕනේ වුණහම එන්න 🥃';
+      const lang = /[\u0D80-\u0DFF]/.test(text) ? 'si' : currentLang;
+      const copy = UI[lang];
 
-      const pool = advice[detectIntent(text)];
+      if (/^(hi|hello|hey|yo)\b/.test(t) || t.startsWith('ආයුබෝවන්') || t.startsWith('හායි')) return copy.hi;
+      if (t.includes('how are you') || t.includes('කොහොමද')) return copy.how;
+      if (t.includes('name') || t.includes('නම')) return copy.name;
+      if (t.includes('help') || t.includes('උදව්')) return copy.help;
+      if (t.includes('time') || t.includes('වෙලාව')) return lang === 'si' ? 'දැන් වෙලාව ' + timeNow() + ' 🥃' : 'It is ' + timeNow() + ' right now. 🥃';
+      if (t.includes('bye') || t.includes('ගිහින්')) return copy.bye;
+
+      const pool = advice[lang][detectIntent(text)];
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
@@ -795,7 +928,7 @@
               role: 'system',
               content: [
                 'You are Tennessee Whiskey Ai, a warm, smooth-talking but clear-headed relationship adviser.',
-                'Always reply in the same language and script the user writes in. If they write Sinhala, reply in natural Sinhala. If they write Singlish (Sinhala words in Latin script), reply in friendly Singlish. If they write English, reply in English. When unsure, default to Sinhala.',
+                `The interface language is ${currentLang === 'si' ? 'Sinhala' : 'English'}. Reply in ${currentLang === 'si' ? 'natural Sinhala' : 'English'} by default. If the user writes in the other language or in Singlish, match their language naturally.`,
                 'First, infer from the user message whether they want to (a) get back together with an ex or partner, (b) move on, or (c) are unsure.',
                 'If they want to get back: encourage honest self-reflection, taking responsibility, giving the other person space, one respectful conversation, and accepting their decision. Never suggest manipulation, guilt-tripping, stalking, monitoring, or ignoring boundaries.',
                 'If they want to move on: validate their feelings, suggest no-contact or reduced contact, self-care routines, support from friends, and professional help when needed. Avoid toxic positivity.',
@@ -824,13 +957,13 @@
       return reply.trim();
     }
 
-    const WELCOME = "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න · ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
-    addMessage(WELCOME, 'bot');
+    applyLanguage();
+    addMessage(UI[currentLang].welcome, 'bot');
 
     document.getElementById('clear-btn').addEventListener('click', () => {
       messages.replaceChildren();
       history.length = 0;
-      addMessage(WELCOME, 'bot');
+      addMessage(UI[currentLang].welcome, 'bot');
       input.focus();
     });
 
@@ -874,7 +1007,9 @@
         addMessage(reply, 'bot');
       } catch (err) {
         hideTyping();
-        addMessage('API දෝෂයක්: ' + err.message + '\n\nදේශීය උපදේශකගෙන්: ' + botReply(text), 'bot');
+        const prefix = currentLang === 'si' ? 'API දෝෂයක්: ' : 'API error: ';
+        const local = currentLang === 'si' ? '\n\nදේශීය උපදේශකගෙන්: ' : '\n\nLocal adviser: ';
+        addMessage(prefix + err.message + local + botReply(text), 'bot');
       }
     });
   </script>
