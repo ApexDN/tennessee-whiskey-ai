@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tennessee Whiskey Ai — සබඳතා උපදේශක</title>
+  <title>Tennessee Whiskey Ai · සබඳතා උපදේශක</title>
   <style>
     :root {
       --bg: #0b0706;
@@ -476,7 +476,7 @@
   <div class="overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-label="API සැකසුම්">
     <div class="modal">
       <h2>API සැකසුම්</h2>
-      <p>ඕනෑම OpenAI-අනුකූල API එකක් පාවිච්චි කරන්න පුළුවන්. ඔයාගේ key එක මේ tab එකේ memory එකේ විතරයි තියෙන්නේ — කවදාවත් save වෙන්නේ නෑ, upload වෙන්නේ නෑ, කාත් එක්කවත් බෙදාගන්නේ නෑ. Refresh කළොත් මැකිලා යනවා. Key එක හිස්ව තිබ්බොත් දේශීය උපදේශකයා පාවිච්චි වෙනවා — එතකොට කිසිම දෙයක් උපාංගයෙන් එළියට යන්නේ නෑ.</p>
+      <p>ඕනෑම OpenAI අනුකූල API එකක් පාවිච්චි කරන්න පුළුවන්. ඔයාගේ key එක මේ tab එකේ memory එකේ විතරයි තියෙන්නේ · කවදාවත් save වෙන්නේ නෑ, upload වෙන්නේ නෑ, කාත් එක්කවත් බෙදාගන්නේ නෑ. Refresh කළොත් මැකිලා යනවා. Key එක හිස්ව තිබ්බොත් දේශීය උපදේශකයා පාවිච්චි වෙනවා · එතකොට කිසිම දෙයක් උපාංගයෙන් එළියට යන්නේ නෑ.</p>
 
       <div class="field">
         <label for="provider">සැපයුම්කරු</label>
@@ -598,6 +598,13 @@
       return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
+    function cleanReply(text) {
+      return String(text)
+        .replace(/[-‐‑‒–—―−﹘﹣－]/g, ' ')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+    }
+
     function addMessage(text, who) {
       const row = document.createElement('div');
       row.className = 'row ' + (who === 'me' ? 'me' : 'bot');
@@ -608,7 +615,8 @@
 
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
-      bubble.textContent = text;
+      const safeText = who === 'bot' ? cleanReply(text) : text;
+      bubble.textContent = safeText;
 
       const time = document.createElement('span');
       time.className = 'time';
@@ -618,7 +626,7 @@
       row.append(mini, bubble);
       messages.appendChild(row);
       messages.scrollTop = messages.scrollHeight;
-      history.push({ role: who === 'me' ? 'user' : 'assistant', text: text });
+      history.push({ role: who === 'me' ? 'user' : 'assistant', text: safeText });
     }
 
     function showTyping() {
@@ -636,14 +644,14 @@
 
     const advice = {
       getBack: [
-        'ආපහු එකතු වෙන්න ඕනේ නම් මුලින්ම හොඳට හිතන්න: මොකද වැරැද්දේ, ඔයා ඇත්තටම මොකක්ද වෙනස් කරන්නේ? ඊට පස්සේ එයාට ඉඩ දීලා සන්සුන්ව, ගෞරවයෙන් එක පණිවිඩයක් යවන්න — බල කරන්න එපා, පස්සේ පනින්න එපා.',
+        'ආපහු එකතු වෙන්න ඕනේ නම් මුලින්ම හොඳට හිතන්න: මොකද වැරැද්දේ, ඔයා ඇත්තටම මොකක්ද වෙනස් කරන්නේ? ඊට පස්සේ එයාට ඉඩ දීලා සන්සුන්ව, ගෞරවයෙන් එක පණිවිඩයක් යවන්න · බල කරන්න එපා, පස්සේ පනින්න එපා.',
         'එයාව ආපහු ඕනේ වෙන එක සාමාන්‍යයි. ඒත් හොඳම ක්‍රමය මුලින් ඔයාම සුව වෙන එක. ඔයාගේ වැරැද්ද පිළිගන්න, ඕනේ නම් පැහැදිලිව සමාව ඉල්ලන්න, පීඩනය නෙවෙයි ස්ථිරභාවය කතා කරන්න දෙන්න. එයාගේ තීරණයට ගෞරව කරන්න.',
         'ආපහු දිනාගන්න කලින් අහන්න: ඔයා මිස් වෙන්නේ එයාවද, නැත්නම් ඒ හැඟීමද? එයාව නම්, ඉඩ දීලා එක අවංක කතාවකට ආරාධනා කරන්න, උත්තරේ සන්සුන්ව පිළිගන්න.'
       ],
       moveOn: [
         'ඉදිරියට යන්න මුලින්ම සීමා දාගන්න: සෝෂල් මීඩියා mute කරන්න, පරණ මැසේජ් ආයෙත් කියවන්න එපා, ඇත්තටම ඉඩක් දෙන්න. ඒ කාලේ දිනපතා පුරුදු, යාළුවෝ සහ ඔයාවම මතක් කරන දේවල් වලින් පුරවන්න.',
-        'දුක හිතෙන එක සාමාන්‍යයි — ඉක්මන් වෙන්න එපා. හැඟීම් දැනෙන්න දීලා, හොඳට නිදාගන්න, ඇවිදින්න, ඔයාට තියෙන අය එක්ක ඉන්න. ගොඩක් බර නම් කවුන්සිලර් කෙනෙක් එක්ක කතා කරන එක ගොඩක් උදව් වෙනවා.',
-        'ඉදිරියට යන්න එකපාරටම අමතක කරන්න හදන්න එපා — මේ සතියේ හැමදාටම පොඩි සැලැස්මක් හදාගන්න. ප්‍රගතිය කියන්නේ ඔයාවම ටිකෙන් ටික ආයෙත් තෝරගන්න එක.'
+        'දුක හිතෙන එක සාමාන්‍යයි · ඉක්මන් වෙන්න එපා. හැඟීම් දැනෙන්න දීලා, හොඳට නිදාගන්න, ඇවිදින්න, ඔයාට තියෙන අය එක්ක ඉන්න. ගොඩක් බර නම් කවුන්සිලර් කෙනෙක් එක්ක කතා කරන එක ගොඩක් උදව් වෙනවා.',
+        'ඉදිරියට යන්න එකපාරටම අමතක කරන්න හදන්න එපා · මේ සතියේ හැමදාටම පොඩි සැලැස්මක් හදාගන්න. ප්‍රගතිය කියන්නේ ඔයාවම ටිකෙන් ටික ආයෙත් තෝරගන්න එක.'
       ],
       unsure: [
         'ටිකක් වැඩියෙන් කියන්නකෝ: එයාව ආපහු දිනාගන්නද ඕනේ, නැත්නම් අතහරින්නද ඕනේ? ඔයා දෙන්නා අතරේ මොකද වුණේ?',
@@ -664,9 +672,9 @@
 
     function botReply(text) {
       const t = text.toLowerCase();
-      if (/^(hi|hello|hey|yo)\b/.test(t) || t.startsWith('ආයුබෝවන්') || t.startsWith('හායි')) return "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න — ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ?";
+      if (/^(hi|hello|hey|yo)\b/.test(t) || t.startsWith('ආයුබෝවන්') || t.startsWith('හායි')) return "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න · ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ?";
       if (t.includes('how are you') || t.includes('කොහොමද')) return "මම මෙතන ඉන්නවා, අහන්න සූදානම්. ඔයායි එයායි මොකද වෙන්නේ?";
-      if (t.includes('name') || t.includes('නම')) return "මම Tennessee Whiskey Ai — ඔයාට ඊළඟ පියවර තේරුම් ගන්න උදව් කරන සබඳතා උපදේශකයෙක්.";
+      if (t.includes('name') || t.includes('නම')) return "මම Tennessee Whiskey Ai · ඔයාට ඊළඟ පියවර තේරුම් ගන්න උදව් කරන සබඳතා උපදේශකයෙක්.";
       if (t.includes('help') || t.includes('උදව්')) return "කියන්න: කෙනෙක් එක්ක ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මොකද වුණේ කියන්න, මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
       if (t.includes('time') || t.includes('වෙලාව')) return 'දැන් වෙලාව ' + timeNow() + ' 🥃';
       if (t.includes('bye') || t.includes('ගිහින්')) return 'ඔයාගේ හිත බලාගන්න. ආයෙත් කතා කරන්න ඕනේ වුණහම එන්න 🥃';
@@ -694,6 +702,7 @@
                 'If they want to get back: encourage honest self-reflection, taking responsibility, giving the other person space, one respectful conversation, and accepting their decision. Never suggest manipulation, guilt-tripping, stalking, monitoring, or ignoring boundaries.',
                 'If they want to move on: validate their feelings, suggest no-contact or reduced contact, self-care routines, support from friends, and professional help when needed. Avoid toxic positivity.',
                 'If unsure: ask one or two short clarifying questions about what happened and what they want.',
+                'Never use hyphens, dashes, or dash bullets anywhere in your reply. Use commas, full stops, or Sinhala punctuation instead. Write plain short paragraphs.',
                 'Use the user wording (her, him, them) when they provide it. Keep replies short (2-5 sentences), compassionate, and actionable. Do not claim to be a licensed therapist; suggest professional support for serious distress.'
               ].join(' ')
             },
@@ -717,7 +726,7 @@
       return reply.trim();
     }
 
-    const WELCOME = "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න — ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
+    const WELCOME = "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න · ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
     addMessage(WELCOME, 'bot');
 
     document.getElementById('clear-btn').addEventListener('click', () => {
