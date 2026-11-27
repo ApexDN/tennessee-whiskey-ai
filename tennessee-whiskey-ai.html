@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tennessee Whiskey Ai — Relationship Adviser</title>
+  <title>Tennessee Whiskey Ai — සබඳතා උපදේශක</title>
   <style>
     :root {
       --bg: #0b0706;
@@ -452,34 +452,34 @@
       <div class="avatar">T</div>
       <div>
         <div class="title">Tennessee Whiskey Ai</div>
-        <div class="status"><span class="dot"></span> <span id="status-text">Online · relationship adviser</span></div>
+        <div class="status"><span class="dot"></span> <span id="status-text">මාර්ගගත · සබඳතා උපදේශක</span></div>
       </div>
-      <button class="icon-btn" id="clear-btn" title="Clear chat" aria-label="Clear chat">🗑</button>
-      <button class="icon-btn" id="settings-btn" title="API settings" aria-label="API settings">⚙</button>
+      <button class="icon-btn" id="clear-btn" title="චැට් එක මකන්න" aria-label="චැට් එක මකන්න">🗑</button>
+      <button class="icon-btn" id="settings-btn" title="API සැකසුම්" aria-label="API සැකසුම්">⚙</button>
     </header>
 
     <div class="messages" id="messages" aria-live="polite"></div>
 
     <div class="quick">
-      <button type="button" class="chip" data-text="I want to get back with my ex">I want them back</button>
-      <button type="button" class="chip" data-text="I want to move on">I want to move on</button>
-      <button type="button" class="chip" data-text="I'm not sure what to do">I'm not sure</button>
+      <button type="button" class="chip" data-text="මට එයාව ආපහු ඕනේ">ආපහු එකතු වෙන්න ඕනේ</button>
+      <button type="button" class="chip" data-text="මට ඉදිරියට යන්න ඕනේ">ඉදිරියට යන්න ඕනේ</button>
+      <button type="button" class="chip" data-text="මට හිතාගන්න බෑ මොකක්ද කරන්නේ කියලා">මට හිතාගන්න බෑ</button>
     </div>
 
     <form id="form" autocomplete="off">
-      <input id="input" placeholder="Tell me what happened..." maxlength="500" aria-label="Message" />
-      <button class="send" type="submit">Send</button>
+      <input id="input" placeholder="මොකද වුණේ කියන්න..." maxlength="500" aria-label="පණිවිඩය" />
+      <button class="send" type="submit">යවන්න</button>
     </form>
-    <div class="hint">Private by design · nothing is stored or uploaded · 🗑 clears this chat</div>
+    <div class="hint">පෞද්ගලිකයි · කිසිම දත්තයක් සේව් වෙන්නේ නෑ · 🗑 චැට් එක මකන්න</div>
   </div>
 
-  <div class="overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-label="API settings">
+  <div class="overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-label="API සැකසුම්">
     <div class="modal">
-      <h2>API settings</h2>
-      <p>Use any OpenAI-compatible API. Your key stays in this tab's memory only — it is never saved, uploaded, or shared. Refreshing the page clears it. Leave the key blank to use the local adviser, where nothing leaves your device.</p>
+      <h2>API සැකසුම්</h2>
+      <p>ඕනෑම OpenAI-අනුකූල API එකක් පාවිච්චි කරන්න පුළුවන්. ඔයාගේ key එක මේ tab එකේ memory එකේ විතරයි තියෙන්නේ — කවදාවත් save වෙන්නේ නෑ, upload වෙන්නේ නෑ, කාත් එක්කවත් බෙදාගන්නේ නෑ. Refresh කළොත් මැකිලා යනවා. Key එක හිස්ව තිබ්බොත් දේශීය උපදේශකයා පාවිච්චි වෙනවා — එතකොට කිසිම දෙයක් උපාංගයෙන් එළියට යන්නේ නෑ.</p>
 
       <div class="field">
-        <label for="provider">Provider preset</label>
+        <label for="provider">සැපයුම්කරු</label>
         <select id="provider">
           <option value="openai">OpenAI</option>
           <option value="openrouter">OpenRouter</option>
@@ -502,8 +502,8 @@
 
       <div class="error" id="settings-error"></div>
       <div class="modal-actions">
-        <button type="button" class="ghost" id="cancel-btn">Cancel</button>
-        <button class="send" type="button" id="save-btn">Save</button>
+        <button type="button" class="ghost" id="cancel-btn">අවලංගු කරන්න</button>
+        <button class="send" type="button" id="save-btn">සේව් කරන්න</button>
       </div>
     </div>
   </div>
@@ -536,8 +536,8 @@
 
     function updateStatus() {
       statusText.textContent = settings.key
-        ? 'AI connected · ' + settings.model
-        : 'Online · relationship adviser';
+        ? 'AI සම්බන්ධයි · ' + settings.model
+        : 'මාර්ගගත · සබඳතා උපදේශක';
     }
     updateStatus();
 
@@ -579,7 +579,7 @@
       const model = modelEl.value.trim();
 
       if (key && (!base || !model)) {
-        settingsError.textContent = 'Base URL and model are required when using an API key.';
+        settingsError.textContent = 'API key එකක් දානවා නම් Base URL සහ Model අනිවාර්යයි.';
         return;
       }
 
@@ -604,7 +604,7 @@
 
       const mini = document.createElement('div');
       mini.className = 'mini';
-      mini.textContent = who === 'me' ? 'You' : 'T';
+      mini.textContent = who === 'me' ? 'ඔ' : 'T';
 
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
@@ -612,7 +612,7 @@
 
       const time = document.createElement('span');
       time.className = 'time';
-      time.textContent = (who === 'me' ? 'You' : 'Tennessee Whiskey Ai') + ' · ' + timeNow();
+      time.textContent = (who === 'me' ? 'ඔයා' : 'Tennessee Whiskey Ai') + ' · ' + timeNow();
       bubble.appendChild(time);
 
       row.append(mini, bubble);
@@ -636,26 +636,26 @@
 
     const advice = {
       getBack: [
-        'If you want them back, start with honest reflection: what went wrong, and what you would genuinely change. Then give them space and reach out once with a calm, respectful message — no guilt, no chasing.',
-        'Wanting them back is human, but your best chance is to heal first. Own your part, apologize clearly if you need to, and let consistency — not pressure — do the talking. Respect whatever they decide.',
-        'Before trying to win them back, ask yourself if you miss the person or the feeling. If it is the person, give them room, invite one honest conversation, and accept their answer gracefully.'
+        'ආපහු එකතු වෙන්න ඕනේ නම් මුලින්ම හොඳට හිතන්න: මොකද වැරැද්දේ, ඔයා ඇත්තටම මොකක්ද වෙනස් කරන්නේ? ඊට පස්සේ එයාට ඉඩ දීලා සන්සුන්ව, ගෞරවයෙන් එක පණිවිඩයක් යවන්න — බල කරන්න එපා, පස්සේ පනින්න එපා.',
+        'එයාව ආපහු ඕනේ වෙන එක සාමාන්‍යයි. ඒත් හොඳම ක්‍රමය මුලින් ඔයාම සුව වෙන එක. ඔයාගේ වැරැද්ද පිළිගන්න, ඕනේ නම් පැහැදිලිව සමාව ඉල්ලන්න, පීඩනය නෙවෙයි ස්ථිරභාවය කතා කරන්න දෙන්න. එයාගේ තීරණයට ගෞරව කරන්න.',
+        'ආපහු දිනාගන්න කලින් අහන්න: ඔයා මිස් වෙන්නේ එයාවද, නැත්නම් ඒ හැඟීමද? එයාව නම්, ඉඩ දීලා එක අවංක කතාවකට ආරාධනා කරන්න, උත්තරේ සන්සුන්ව පිළිගන්න.'
       ],
       moveOn: [
-        'Moving on starts with boundaries: mute or limit their socials, stop rereading old messages, and give yourself real space. Fill that time with routine, friends, and something that reminds you who you are.',
-        'It is okay to grieve — do not rush it. Let yourself feel it, then gently put energy into sleep, movement, and people who show up for you. If it feels too heavy, talking to a counselor can really help.',
-        'To move forward, make one small plan for each day this week instead of trying to forget them all at once. Progress is choosing yourself a little more each day, not flipping a switch.'
+        'ඉදිරියට යන්න මුලින්ම සීමා දාගන්න: සෝෂල් මීඩියා mute කරන්න, පරණ මැසේජ් ආයෙත් කියවන්න එපා, ඇත්තටම ඉඩක් දෙන්න. ඒ කාලේ දිනපතා පුරුදු, යාළුවෝ සහ ඔයාවම මතක් කරන දේවල් වලින් පුරවන්න.',
+        'දුක හිතෙන එක සාමාන්‍යයි — ඉක්මන් වෙන්න එපා. හැඟීම් දැනෙන්න දීලා, හොඳට නිදාගන්න, ඇවිදින්න, ඔයාට තියෙන අය එක්ක ඉන්න. ගොඩක් බර නම් කවුන්සිලර් කෙනෙක් එක්ක කතා කරන එක ගොඩක් උදව් වෙනවා.',
+        'ඉදිරියට යන්න එකපාරටම අමතක කරන්න හදන්න එපා — මේ සතියේ හැමදාටම පොඩි සැලැස්මක් හදාගන්න. ප්‍රගතිය කියන්නේ ඔයාවම ටිකෙන් ටික ආයෙත් තෝරගන්න එක.'
       ],
       unsure: [
-        'Tell me a bit more: do you want to win them back, or are you trying to move on? What happened between you two?',
-        'I can help either way. Are you hoping to get back together, or trying to let go? Share a little about the situation and I will give you practical, judgment-free advice.',
-        'Let us start with where you are right now. Do you want another chance with them, or do you want help moving forward?'
+        'ටිකක් වැඩියෙන් කියන්නකෝ: එයාව ආපහු දිනාගන්නද ඕනේ, නැත්නම් අතහරින්නද ඕනේ? ඔයා දෙන්නා අතරේ මොකද වුණේ?',
+        'මට දෙකම ගැන උදව් කරන්න පුළුවන්. ආපහු එකතු වෙන්නද හදන්නේ, නැත්නම් අතහරින්නද? ටිකක් කියන්න, මම ප්‍රායෝගිකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.',
+        'අපි ඔයා ඉන්න තැන ඉඳන් පටන් ගමු. එයාට තව අවස්ථාවක් ඕනේද, නැත්නම් ඉදිරියට යන්න උදව් ඕනේද?'
       ]
     };
 
     function detectIntent(text) {
       const t = text.toLowerCase();
-      const back = /get (back|them back|her back|him back)|get back together|win (them|her|him) back|reconcile|come back|second chance|still love|still care|miss (them|her|him)|want (them|her|him) back|fix (it|things|us)|make (it|things|us) right|apolog|why they left/i.test(t);
-      const move = /move on|let go|forget (them|her|him)|get over|broke up|breakup|ended (it|things|us)|no contact|stop thinking|healing|over (them|her|him)|moving forward|better off/i.test(t);
+      const back = /get (back|them back|her back|him back)|get back together|win (them|her|him) back|reconcile|come back|second chance|still love|still care|miss (them|her|him)|want (them|her|him) back|fix (it|things|us)|make (it|things|us) right|apolog|why they left|ආපහු|ආයෙත් එකතු|එකතු වෙන්න|දිනාගන්න|දෙවනි අවස්ථාව|සමාව ඉල්ලන්න|ආදරෙයි|මිස් වෙනවා|නැවත හමුවෙන්න/i.test(t);
+      const move = /move on|let go|forget (them|her|him)|get over|broke up|breakup|ended (it|things|us)|no contact|stop thinking|healing|over (them|her|him)|moving forward|better off|ඉදිරියට යන්න|අතහරින්න|අමතක කරන්න|ගැටගහන්න|වෙන් වුණා|බ්‍රේකප්|බ්‍රේක් අප්|සුව වෙන්න|එහාට යන්න|අත ඇරලා/i.test(t);
       if (back && move) return 'unsure';
       if (back) return 'getBack';
       if (move) return 'moveOn';
@@ -664,12 +664,12 @@
 
     function botReply(text) {
       const t = text.toLowerCase();
-      if (/^(hi|hello|hey|yo)\b/.test(t)) return "Hey, I'm Tennessee Whiskey Ai 🥃 Your relationship adviser. Tell me what happened — do you want to get back together or move on?";
-      if (t.includes('how are you')) return "I'm here and ready to listen. What's going on with you and them?";
-      if (t.includes('name')) return "I'm Tennessee Whiskey Ai, a relationship adviser here to help you figure out your next step.";
-      if (t.includes('help')) return "Tell me: are you trying to get back with someone, or trying to move on? Share what happened and I'll give you honest, judgment-free advice.";
-      if (t.includes('time')) return 'It is ' + timeNow() + ' right now. 🥃';
-      if (t.includes('bye')) return 'Take care of yourself. Come back anytime you want to talk 🥃';
+      if (/^(hi|hello|hey|yo)\b/.test(t) || t.startsWith('ආයුබෝවන්') || t.startsWith('හායි')) return "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න — ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ?";
+      if (t.includes('how are you') || t.includes('කොහොමද')) return "මම මෙතන ඉන්නවා, අහන්න සූදානම්. ඔයායි එයායි මොකද වෙන්නේ?";
+      if (t.includes('name') || t.includes('නම')) return "මම Tennessee Whiskey Ai — ඔයාට ඊළඟ පියවර තේරුම් ගන්න උදව් කරන සබඳතා උපදේශකයෙක්.";
+      if (t.includes('help') || t.includes('උදව්')) return "කියන්න: කෙනෙක් එක්ක ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මොකද වුණේ කියන්න, මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
+      if (t.includes('time') || t.includes('වෙලාව')) return 'දැන් වෙලාව ' + timeNow() + ' 🥃';
+      if (t.includes('bye') || t.includes('ගිහින්')) return 'ඔයාගේ හිත බලාගන්න. ආයෙත් කතා කරන්න ඕනේ වුණහම එන්න 🥃';
 
       const pool = advice[detectIntent(text)];
       return pool[Math.floor(Math.random() * pool.length)];
@@ -689,6 +689,7 @@
               role: 'system',
               content: [
                 'You are Tennessee Whiskey Ai, a warm, smooth-talking but clear-headed relationship adviser.',
+                'Always reply in the same language and script the user writes in. If they write Sinhala, reply in natural Sinhala. If they write Singlish (Sinhala words in Latin script), reply in friendly Singlish. If they write English, reply in English. When unsure, default to Sinhala.',
                 'First, infer from the user message whether they want to (a) get back together with an ex or partner, (b) move on, or (c) are unsure.',
                 'If they want to get back: encourage honest self-reflection, taking responsibility, giving the other person space, one respectful conversation, and accepting their decision. Never suggest manipulation, guilt-tripping, stalking, monitoring, or ignoring boundaries.',
                 'If they want to move on: validate their feelings, suggest no-contact or reduced contact, self-care routines, support from friends, and professional help when needed. Avoid toxic positivity.',
@@ -716,7 +717,7 @@
       return reply.trim();
     }
 
-    const WELCOME = "Hi, I'm Tennessee Whiskey Ai 🥃 Your relationship adviser. Tell me what happened — do you want to get back together or move on? I'll give you honest, judgment-free advice.";
+    const WELCOME = "ආයුබෝවන්! මම Tennessee Whiskey Ai 🥃 ඔයාගේ සබඳතා උපදේශකයා. මොකද වුණේ කියන්න — ආපහු එකතු වෙන්නද ඕනේ, නැත්නම් ඉදිරියට යන්නද ඕනේ? මම අවංකව, විනිශ්චයක් නැතුව උපදෙස් දෙන්නම්.";
     addMessage(WELCOME, 'bot');
 
     document.getElementById('clear-btn').addEventListener('click', () => {
@@ -755,7 +756,7 @@
         addMessage(reply, 'bot');
       } catch (err) {
         hideTyping();
-        addMessage('API error: ' + err.message + '\n\nLocal fallback: ' + botReply(text), 'bot');
+        addMessage('API දෝෂයක්: ' + err.message + '\n\nදේශීය උපදේශකගෙන්: ' + botReply(text), 'bot');
       }
     });
   </script>
